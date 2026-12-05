@@ -1,0 +1,46 @@
+classDiagram
+    direction LR
+    class Perezoso~T~ {
+        <<Contenedor perezoso>>
+        -Supplier~T~ proveedor
+        -T valor
+        +Perezoso(Supplier~T~ proveedor)
+        +obtener() T
+        +yaInicializado() boolean
+    }
+    class CatalogoCursos {
+        <<Cliente (carga perezosa)>>
+        -Perezoso~List(Curso)~ cursos
+        +CatalogoCursos(CargadorCatalogo cargador)
+        +buscarPorClave(String clave) Optional~Curso~
+        +todos() List~Curso~
+        +cantidad() int
+        +catalogoCargado() boolean
+    }
+    class CargadorCatalogo {
+        <<Fuente costosa>>
+        +cargar() List~Curso~
+    }
+    class FuenteCatalogoSimulada {
+        <<Implementación>>
+        -AtomicInteger cargas
+        +cargar() List~Curso~
+        +getCargas() int
+    }
+    class CatalogoCursosVoraz {
+        <<Contraste: carga voraz>>
+        -List~Curso~ cursos
+        +CatalogoCursosVoraz(CargadorCatalogo cargador)
+        +cantidad() int
+    }
+    class Curso {
+        <<record>>
+        +String clave
+        +String nombre
+        +int creditos
+    }
+    CatalogoCursos *-- Perezoso : guarda solo la receta
+    CatalogoCursos ..> CargadorCatalogo : recibe la fuente
+    CargadorCatalogo <|.. FuenteCatalogoSimulada
+    CatalogoCursosVoraz ..> CargadorCatalogo : carga en el constructor
+    CargadorCatalogo ..> Curso

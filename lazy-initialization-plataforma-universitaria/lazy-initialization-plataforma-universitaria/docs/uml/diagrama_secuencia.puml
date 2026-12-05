@@ -1,0 +1,28 @@
+@startuml diagrama_secuencia
+' Diagrama de secuencia: Secuencia: la primera consulta carga el catálogo, las siguientes lo reutilizan
+title Secuencia: la primera consulta carga el catálogo, las siguientes lo reutilizan
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+
+participant "Cliente" as cliente
+participant "CatalogoCursos" as catalogo
+participant "Perezoso\n<<Contenedor>>" as perezoso
+participant "CargadorCatalogo\n(fuente costosa)" as fuente
+
+cliente -> catalogo : new CatalogoCursos(fuente)
+note over cliente, catalogo
+  No se consulta la fuente al construir.
+end note
+== Primera consulta ==
+cliente -> catalogo : buscarPorClave("ISC-301")
+catalogo -> perezoso : obtener()
+perezoso -> fuente : cargar()
+fuente --> perezoso : lista de cursos
+perezoso -> perezoso : guarda el valor
+perezoso --> catalogo : lista
+catalogo --> cliente : Curso
+== Consultas siguientes ==
+cliente -> catalogo : cantidad()
+catalogo -> perezoso : obtener()
+perezoso --> catalogo : la misma lista (sin cargar)
+@enduml

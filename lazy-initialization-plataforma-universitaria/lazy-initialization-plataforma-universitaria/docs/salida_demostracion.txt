@@ -1,0 +1,6 @@
+=== Lazy Initialization: catálogo de cursos ===
+Versión voraz  : cargas al arrancar = 1 (la base se leyó aunque nadie consultó nada)
+Versión perezosa: cargas al arrancar = 0, ¿catálogo cargado? false
+Primera consulta: Curso[clave=ISC-301, nombre=Patrones de diseño, creditos=6]
+Después de la primera consulta: cargas = 1, ¿catálogo cargado? true
+Después de más consultas: cargas = 1 (se reutiliza el catálogo)

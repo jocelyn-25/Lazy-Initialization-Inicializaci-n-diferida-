@@ -1,0 +1,19 @@
+sequenceDiagram
+    participant cliente as Cliente
+    participant catalogo as CatalogoCursos
+    participant perezoso as Perezoso <<Contenedor>>
+    participant fuente as CargadorCatalogo (fuente costosa)
+    cliente->>catalogo: new CatalogoCursos(fuente)
+    Note over cliente,catalogo: No se consulta la fuente al construir.
+    Note over cliente,fuente: Primera consulta
+    cliente->>catalogo: buscarPorClave("ISC-301")
+    catalogo->>perezoso: obtener()
+    perezoso->>fuente: cargar()
+    fuente-->>perezoso: lista de cursos
+    perezoso->>perezoso: guarda el valor
+    perezoso-->>catalogo: lista
+    catalogo-->>cliente: Curso
+    Note over cliente,fuente: Consultas siguientes
+    cliente->>catalogo: cantidad()
+    catalogo->>perezoso: obtener()
+    perezoso-->>catalogo: la misma lista (sin cargar)

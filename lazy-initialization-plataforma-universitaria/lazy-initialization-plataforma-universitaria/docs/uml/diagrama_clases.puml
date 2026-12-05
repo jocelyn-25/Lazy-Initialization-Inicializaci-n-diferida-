@@ -1,0 +1,57 @@
+@startuml diagrama_clases
+' Diagrama de clases: Lazy Initialization - Catálogo de cursos de la plataforma universitaria
+title Lazy Initialization - Catálogo de cursos de la plataforma universitaria
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+left to right direction
+
+class "Perezoso<T>" as Perezoso <<Contenedor perezoso>> {
+  - proveedor : Supplier<T>
+  - valor : T
+  + Perezoso(proveedor : Supplier<T>)
+  + obtener() : T
+  + yaInicializado() : boolean
+}
+
+class CatalogoCursos <<Cliente (carga perezosa)>> {
+  - cursos : Perezoso<List<Curso>>
+  + CatalogoCursos(cargador : CargadorCatalogo)
+  + buscarPorClave(clave : String) : Optional<Curso>
+  + todos() : List<Curso>
+  + cantidad() : int
+  + catalogoCargado() : boolean
+}
+
+interface CargadorCatalogo <<Fuente costosa>> {
+  + cargar() : List<Curso>
+}
+
+class FuenteCatalogoSimulada <<Implementación>> {
+  - cargas : AtomicInteger
+  + cargar() : List<Curso>
+  + getCargas() : int
+}
+
+class CatalogoCursosVoraz <<Contraste: carga voraz>> {
+  - cursos : List<Curso>
+  + CatalogoCursosVoraz(cargador : CargadorCatalogo)
+  + cantidad() : int
+}
+
+class Curso <<record>> {
+  + clave : String
+  + nombre : String
+  + creditos : int
+}
+
+CatalogoCursos *-- Perezoso : guarda solo la receta
+CatalogoCursos ..> CargadorCatalogo : recibe la fuente
+FuenteCatalogoSimulada ..|> CargadorCatalogo
+CatalogoCursosVoraz ..> CargadorCatalogo : carga en el constructor
+CargadorCatalogo ..> Curso
+
+note right of Perezoso
+  Doble verificación con volatile:
+  una sola creación aunque haya muchos hilos.
+end note
+@enduml

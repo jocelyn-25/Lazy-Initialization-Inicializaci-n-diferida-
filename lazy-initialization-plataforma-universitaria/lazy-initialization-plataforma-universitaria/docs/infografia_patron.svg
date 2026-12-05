@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="2200" viewBox="0 0 1400 2200">
+<rect width="1400" height="2200" fill="#F1EFE8"/>
+<text x="84" y="228" font-family="'DejaVu Serif', Georgia, serif" font-size="88" font-weight="bold" fill="none" stroke="#12968F" stroke-width="3">Lazy Initialization</text>
+<text x="70" y="214" font-family="'DejaVu Serif', Georgia, serif" font-size="88" font-weight="bold" fill="none" stroke="#E4457B" stroke-width="3">Lazy Initialization</text>
+<text x="56" y="200" font-family="'DejaVu Serif', Georgia, serif" font-size="88" font-weight="bold" fill="#1B2A6B" text-anchor="start">Lazy Initialization</text>
+<text x="60" y="288" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="32" font-weight="bold" fill="#1B2A6B" text-anchor="start">Crear el recurso costoso solo cuando alguien lo necesita</text>
+<text x="60" y="326" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="22" font-weight="normal" fill="#44507F" text-anchor="start">Patrón creacional  ·  Ejemplo: catálogo de cursos de la plataforma universitaria</text>
+<line x1="60" y1="352" x2="1340" y2="352" stroke="#1B2A6B" stroke-width="4"/>
+<rect x="1200" y="120" width="150" height="110" rx="6" fill="none" stroke="#1B2A6B" stroke-width="4" stroke-dasharray="10 8" opacity="1"/>
+<text x="1275" y="190" font-family="'DejaVu Serif', Georgia, serif" font-size="64" font-weight="bold" fill="#8A93B8" text-anchor="middle">?</text>
+<text x="1282" y="112" font-family="'DejaVu Serif', Georgia, serif" font-size="24" font-weight="bold" fill="#E4457B" text-anchor="start">z</text>
+<text x="1308" y="88" font-family="'DejaVu Serif', Georgia, serif" font-size="32" font-weight="bold" fill="#E4457B" text-anchor="start">z</text>
+<text x="1334" y="60" font-family="'DejaVu Serif', Georgia, serif" font-size="42" font-weight="bold" fill="#E4457B" text-anchor="start">z</text>
+<path d="M60 388 L84.0 394 L84.0 428 L60 422 Z" fill="#FFFFFF" stroke="#1B2A6B" stroke-width="3" stroke-linejoin="round"/>
+<path d="M108 388 L84.0 394 L84.0 428 L108 422 Z" fill="#FFFFFF" stroke="#1B2A6B" stroke-width="3" stroke-linejoin="round"/>
+<text x="128" y="420" font-family="'DejaVu Serif', Georgia, serif" font-size="44" font-weight="bold" fill="#E4457B" text-anchor="start">Definición</text>
+<rect x="60" y="444" width="1280" height="250" rx="0" fill="#FFFFFF" stroke="#1B2A6B" stroke-width="3" opacity="1"/>
+<text x="90" y="496" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="26" font-weight="normal" fill="#1B2A6B" text-anchor="start">Lazy Initialization pospone la creación de un objeto, o la carga de un dato,</text>
+<text x="90" y="532" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="26" font-weight="normal" fill="#1B2A6B" text-anchor="start">hasta el primer acceso. Una vez creado, el valor se guarda y se reutiliza en</text>
+<text x="90" y="568" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="26" font-weight="normal" fill="#1B2A6B" text-anchor="start">los accesos siguientes.</text>
+<text x="90" y="628" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="25" font-weight="bold" fill="#12968F" text-anchor="start">Con varios hilos se usa doble verificación con volatile para crearlo una sola</text>
+<text x="90" y="662" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="25" font-weight="bold" fill="#12968F" text-anchor="start">vez.</text>
+<rect x="60" y="702" width="29.759999999999998" height="40.32" rx="3" fill="#FFFFFF" stroke="#1B2A6B" stroke-width="3" opacity="1"/>
+<rect x="78.24000000000001" y="705.68" width="29.759999999999998" height="40.32" rx="3" fill="#FFFFFF" stroke="#E4457B" stroke-width="3" opacity="1"/>
+<text x="128" y="740" font-family="'DejaVu Serif', Georgia, serif" font-size="44" font-weight="bold" fill="#E4457B" text-anchor="start">Cómo funciona</text>
+<rect x="60" y="790" width="320" height="270" rx="0" fill="#FFFFFF" stroke="#E4457B" stroke-width="4" opacity="1"/>
+<rect x="60" y="790" width="320" height="12" rx="0" fill="#E4457B" stroke="#E4457B" stroke-width="1" opacity="1"/>
+<text x="82" y="842" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="27" font-weight="bold" fill="#E4457B" text-anchor="start">Cliente</text>
+<text x="82" y="882" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="20" font-weight="bold" fill="#1B2A6B" text-anchor="start">CatalogoCursos</text>
+<text x="82" y="915" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="19" font-weight="normal" fill="#44507F" text-anchor="start">buscarPorClave(clave)</text>
+<text x="82" y="946" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="19" font-weight="normal" fill="#44507F" text-anchor="start">No nota que es perezoso.</text>
+<rect x="530" y="790" width="320" height="270" rx="0" fill="#FFFFFF" stroke="#1B2A6B" stroke-width="4" opacity="1"/>
+<rect x="530" y="790" width="320" height="12" rx="0" fill="#1B2A6B" stroke="#1B2A6B" stroke-width="1" opacity="1"/>
+<text x="552" y="842" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="27" font-weight="bold" fill="#1B2A6B" text-anchor="start">Contenedor</text>
+<text x="552" y="882" font-family="'DejaVu Sans Mono', 'Courier New', monospace" font-size="20" font-weight="bold" fill="#1B2A6B" text-anchor="start">Perezoso&lt;T&gt;</text>
+<text x="552" y="915" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="19" font-weight="normal" fill="#44507F" text-anchor="start">Guarda solo la receta.</text>
+<text x="552" y="946" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="19" font-weight="normal" fill="#44507F" text-anchor="start">Crea en el primer</text>
+<text x="552" y="972" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="19" font-weight="normal" fill="#44507F" text-anchor="start">obtener().</text>
+<rect x="1000" y="790" width="320" height="270" rx="0" fill="#FFFFFF" stroke="#12968F" stroke-width="4" opacity="1"/>
+<rect x="1000" y="790" width="320" height="12" rx="0" fill="#12968F" stroke="#12968F" stroke-width="1" opacity="1"/>
+<text x="1022" y="842" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="27" font-weight="bold" fill="#12968F" text-anchor="start">Recurso costoso</text>
+<text x="1022" y="882" font-family="'DejaVu Sans Mono', 'Courier New', monospace" font-size="20" font-weight="bold" fill="#1B2A6B" text-anchor="start">Lista de cursos</text>
+<text x="1022" y="915" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="19" font-weight="normal" fill="#44507F" text-anchor="start">Se lee de la base de</text>
+<text x="1022" y="941" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="19" font-weight="normal" fill="#44507F" text-anchor="start">datos.</text>
+<text x="1022" y="972" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="19" font-weight="normal" fill="#44507F" text-anchor="start">Se carga una sola vez.</text>
+<line x1="394" y1="925" x2="496" y2="925" stroke="#E4457B" stroke-width="5"/>
+<polygon points="520,925 496,911 496,939" fill="#E4457B"/>
+<text x="450.0" y="903" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="22" font-weight="bold" fill="#E4457B" text-anchor="middle">pide</text>
+<line x1="864" y1="925" x2="966" y2="925" stroke="#E4457B" stroke-width="5"/>
+<polygon points="990,925 966,911 966,939" fill="#E4457B"/>
+<text x="920.0" y="903" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="22" font-weight="bold" fill="#E4457B" text-anchor="middle">carga</text>
+<circle cx="84" cy="1117" r="20" fill="#1B2A6B"/>
+<text x="84" y="1125" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="24" font-weight="bold" fill="#F1EFE8" text-anchor="middle">1</text>
+<text x="120" y="1126" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="25" font-weight="normal" fill="#1B2A6B" text-anchor="start">Al construir el objeto solo se guarda cómo crear el recurso, no el recurso.</text>
+<circle cx="84" cy="1173" r="20" fill="#1B2A6B"/>
+<text x="84" y="1181" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="24" font-weight="bold" fill="#F1EFE8" text-anchor="middle">2</text>
+<text x="120" y="1182" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="25" font-weight="normal" fill="#1B2A6B" text-anchor="start">El primer acceso ejecuta la creación y guarda el resultado.</text>
+<circle cx="84" cy="1229" r="20" fill="#1B2A6B"/>
+<text x="84" y="1237" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="24" font-weight="bold" fill="#F1EFE8" text-anchor="middle">3</text>
+<text x="120" y="1238" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="25" font-weight="normal" fill="#1B2A6B" text-anchor="start">Los accesos siguientes reutilizan el valor; si la creación falla, se reintenta.</text>
+<rect x="60" y="1304" width="31.68" height="31.68" rx="3" fill="#FFFFFF" stroke="#12968F" stroke-width="3" opacity="1"/>
+<rect x="69" y="1295" width="31.68" height="31.68" rx="3" fill="#FFFFFF" stroke="#E4457B" stroke-width="3" opacity="1"/>
+<rect x="78" y="1286" width="31.68" height="31.68" rx="3" fill="#FFFFFF" stroke="#1B2A6B" stroke-width="3" opacity="1"/>
+<text x="138" y="1330" font-family="'DejaVu Serif', Georgia, serif" font-size="44" font-weight="bold" fill="#E4457B" text-anchor="start">Carga voraz y carga perezosa</text>
+<rect x="60.0" y="1354" width="620.0" height="228" rx="0" fill="#FFFFFF" stroke="#E4457B" stroke-width="4" opacity="1"/>
+<text x="86.0" y="1400" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="25" font-weight="bold" fill="#E4457B" text-anchor="start">Voraz (eager)</text>
+<rect x="588.0" y="1376" width="34" height="34" rx="3" fill="#FFFFFF" stroke="#E4457B" stroke-width="3" opacity="1"/>
+<rect x="618.0" y="1376" width="34" height="34" rx="3" fill="#FFFFFF" stroke="#E4457B" stroke-width="3" opacity="1"/>
+<text x="86.0" y="1442" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="22" font-weight="normal" fill="#1B2A6B" text-anchor="start">El constructor lee la base de datos aunque</text>
+<text x="86.0" y="1472" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="22" font-weight="normal" fill="#1B2A6B" text-anchor="start">nadie consulte el catálogo: arranque lento</text>
+<text x="86.0" y="1503" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="22" font-weight="normal" fill="#1B2A6B" text-anchor="start">y fallos al iniciar.</text>
+<text x="86.0" y="1536" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="21" font-weight="normal" fill="#44507F" text-anchor="start">Paga el costo siempre.</text>
+<rect x="720.0" y="1354" width="620.0" height="228" rx="0" fill="#FFFFFF" stroke="#12968F" stroke-width="4" opacity="1"/>
+<text x="746.0" y="1400" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="25" font-weight="bold" fill="#12968F" text-anchor="start">Perezosa (lazy)</text>
+<rect x="1232.0" y="1376" width="34" height="34" rx="3" fill="#FFFFFF" stroke="#12968F" stroke-width="3" opacity="1"/>
+<rect x="1284.0" y="1376" width="34" height="34" rx="3" fill="#FFFFFF" stroke="#12968F" stroke-width="3" opacity="1"/>
+<line x1="1266.0" y1="1393" x2="1284.0" y2="1393" stroke="#12968F" stroke-width="3" stroke-dasharray="4 4"/>
+<text x="746.0" y="1442" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="22" font-weight="normal" fill="#1B2A6B" text-anchor="start">El arranque no toca la base. El costo se</text>
+<text x="746.0" y="1472" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="22" font-weight="normal" fill="#1B2A6B" text-anchor="start">paga solo si alguien consulta, y una sola</text>
+<text x="746.0" y="1503" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="22" font-weight="normal" fill="#1B2A6B" text-anchor="start">vez.</text>
+<text x="746.0" y="1536" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="21" font-weight="normal" fill="#44507F" text-anchor="start">Arranque rápido, costo bajo demanda.</text>
+<rect x="60.0" y="1640" width="406.6666666666667" height="440" rx="0" fill="#FFFFFF" stroke="#12968F" stroke-width="4" opacity="1"/>
+<rect x="60.0" y="1640" width="406.6666666666667" height="62" rx="0" fill="#12968F" stroke="#12968F" stroke-width="1" opacity="1"/>
+<text x="82.0" y="1682" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="27" font-weight="bold" fill="#F1EFE8" text-anchor="start">Cuándo usarlo</text>
+<circle cx="422.6666666666667" cy="1672" r="18" fill="none" stroke="#F1EFE8" stroke-width="3"/>
+<circle cx="422.6666666666667" cy="1672" r="11" fill="none" stroke="#F1EFE8" stroke-width="3"/>
+<circle cx="422.6666666666667" cy="1672" r="5" fill="none" stroke="#F1EFE8" stroke-width="3"/>
+<rect x="82.0" y="1730" width="12" height="12" fill="#12968F"/>
+<text x="108.0" y="1746" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="21" font-weight="normal" fill="#1B2A6B" text-anchor="start">El recurso es caro y quizá</text>
+<text x="108.0" y="1775" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="21" font-weight="normal" fill="#1B2A6B" text-anchor="start">nunca se use.</text>
+<rect x="82.0" y="1801.96" width="12" height="12" fill="#12968F"/>
+<text x="108.0" y="1818" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="21" font-weight="normal" fill="#1B2A6B" text-anchor="start">Quieres acelerar el</text>
+<text x="108.0" y="1847" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="21" font-weight="normal" fill="#1B2A6B" text-anchor="start">arranque de la aplicación.</text>
+<rect x="82.0" y="1873.92" width="12" height="12" fill="#12968F"/>
+<text x="108.0" y="1890" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="21" font-weight="normal" fill="#1B2A6B" text-anchor="start">El valor no cambia una vez</text>
+<text x="108.0" y="1919" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="21" font-weight="normal" fill="#1B2A6B" text-anchor="start">creado.</text>
+<rect x="496.6666666666667" y="1640" width="406.6666666666667" height="440" rx="0" fill="#FFFFFF" stroke="#1B2A6B" stroke-width="4" opacity="1"/>
+<rect x="496.6666666666667" y="1640" width="406.6666666666667" height="62" rx="0" fill="#1B2A6B" stroke="#1B2A6B" stroke-width="1" opacity="1"/>
+<text x="518.6666666666667" y="1682" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="27" font-weight="bold" fill="#F1EFE8" text-anchor="start">Ventajas</text>
+<circle cx="859.3333333333334" cy="1672" r="18" fill="none" stroke="#F1EFE8" stroke-width="3"/>
+<polyline points="851,1672 858,1679 868,1666" fill="none" stroke="#F1EFE8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="518.6666666666667" y="1730" width="12" height="12" fill="#1B2A6B"/>
+<text x="544.6666666666667" y="1746" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="21" font-weight="normal" fill="#1B2A6B" text-anchor="start">Arranque más rápido y</text>
+<text x="544.6666666666667" y="1775" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="21" font-weight="normal" fill="#1B2A6B" text-anchor="start">menos memoria.</text>
+<rect x="518.6666666666667" y="1801.96" width="12" height="12" fill="#1B2A6B"/>
+<text x="544.6666666666667" y="1818" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="21" font-weight="normal" fill="#1B2A6B" text-anchor="start">El costo se paga solo si</text>
+<text x="544.6666666666667" y="1847" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="21" font-weight="normal" fill="#1B2A6B" text-anchor="start">se necesita.</text>
+<rect x="518.6666666666667" y="1873.92" width="12" height="12" fill="#1B2A6B"/>
+<text x="544.6666666666667" y="1890" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="21" font-weight="normal" fill="#1B2A6B" text-anchor="start">Para el cliente la API no</text>
+<text x="544.6666666666667" y="1919" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="21" font-weight="normal" fill="#1B2A6B" text-anchor="start">cambia.</text>
+<rect x="933.3333333333334" y="1640" width="406.6666666666667" height="440" rx="0" fill="#FFFFFF" stroke="#E4457B" stroke-width="4" opacity="1"/>
+<rect x="933.3333333333334" y="1640" width="406.6666666666667" height="62" rx="0" fill="#E4457B" stroke="#E4457B" stroke-width="1" opacity="1"/>
+<text x="955.3333333333334" y="1682" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="27" font-weight="bold" fill="#F1EFE8" text-anchor="start">Limitaciones</text>
+<polygon points="1296.0,1654 1316,1686 1276,1686" fill="none" stroke="#F1EFE8" stroke-width="3" stroke-linejoin="round"/>
+<line x1="1296.0" y1="1666" x2="1296.0" y2="1676" stroke="#F1EFE8" stroke-width="4" stroke-linecap="round"/>
+<circle cx="1296.0" cy="1681" r="2.6" fill="#F1EFE8"/>
+<rect x="955.3333333333334" y="1730" width="12" height="12" fill="#E4457B"/>
+<text x="981.3333333333334" y="1746" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="21" font-weight="normal" fill="#1B2A6B" text-anchor="start">El primer acceso es más</text>
+<text x="981.3333333333334" y="1775" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="21" font-weight="normal" fill="#1B2A6B" text-anchor="start">lento.</text>
+<rect x="955.3333333333334" y="1801.96" width="12" height="12" fill="#E4457B"/>
+<text x="981.3333333333334" y="1818" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="21" font-weight="normal" fill="#1B2A6B" text-anchor="start">Con hilos requiere</text>
+<text x="981.3333333333334" y="1847" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="21" font-weight="normal" fill="#1B2A6B" text-anchor="start">sincronizar con cuidado.</text>
+<rect x="955.3333333333334" y="1873.92" width="12" height="12" fill="#E4457B"/>
+<text x="981.3333333333334" y="1890" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="21" font-weight="normal" fill="#1B2A6B" text-anchor="start">Los errores de carga</text>
+<text x="981.3333333333334" y="1919" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="21" font-weight="normal" fill="#1B2A6B" text-anchor="start">aparecen tarde, no al</text>
+<text x="981.3333333333334" y="1948" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="21" font-weight="normal" fill="#1B2A6B" text-anchor="start">iniciar.</text>
+<rect x="60" y="2114" width="1280" height="74" rx="0" fill="#1B2A6B" stroke="#1B2A6B" stroke-width="1" opacity="1"/>
+<text x="86" y="2158" font-family="'DejaVu Sans Mono', 'Courier New', monospace" font-size="21" font-weight="normal" fill="#F1EFE8" text-anchor="start">Perezoso&lt;List&lt;Curso&gt;&gt; cursos = new Perezoso&lt;&gt;(cargador::cargar);   // aún no carga</text>
+</svg>
